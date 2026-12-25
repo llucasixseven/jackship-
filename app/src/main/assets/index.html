@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jackship Rasante</title><link rel="stylesheet" href="game.css"></head><body>
+<div id="startup">Abrindo Jackship Rasante… Se o jogo não iniciar, atualize o Android System WebView.</div><div id="jsgp" lang="pt-BR">
+<section id="jf-front" aria-label="Menu principal" tabindex="-1">
+<div class="jp-photo"></div><div class="jp-shade"></div>
+<div id="jf-body"></div>
+<div id="jf-foot"></div>
+</section><div id="jf-inspect" hidden>
+<div class="mast"><b><i></i> JACKSHIP <em>RASANTE</em></b><span>HANGAR</span></div>
+<div class="stage">
+<div id="jf-pilot"><div id="jf-photo"></div><strong>ZAZ</strong></div>
+<div class="deck"></div><canvas role="img" aria-label="Agulha 62"></canvas><div id="jf-id" aria-live="polite"></div>
+</div>
+<div class="team"><b>PILOTOS</b><span id="jf-count">07 / 09</span></div>
+<div class="jr-p" role="group" aria-label="Pilotos e naves"><button data-v="0" aria-label="Iara · Arraia" style="--at:0% 100%"><i></i><span>Iara</span></button>
+<button data-v="1" aria-label="Pip · Ferrão" style="--at:50% 100%"><i></i><span>Pip</span></button>
+<button data-v="2" aria-label="Drom · Martelo" style="--at:100% 100%"><i></i><span>Drom</span></button>
+<button data-v="3" aria-label="Vexa · Víbora" style="--at:0% 50%"><i></i><span>Vexa</span></button>
+<button data-v="4" aria-label="Nim · Eclipse" style="--at:50% 50%"><i></i><span>Nim</span></button>
+<button data-v="5" aria-label="Fuz · Brasa" style="--at:100% 50%"><i></i><span>Fuz</span></button>
+<button data-v="6" aria-label="Zaz · Agulha" style="--at:0% 0%"><i></i><span>Zaz</span></button>
+<button data-v="7" aria-label="Oru · Maré" style="--at:50% 0%"><i></i><span>Oru</span></button>
+<button data-v="8" aria-label="Trak · Gralha" style="--at:100% 0%"><i></i><span>Trak</span></button>
+</div>
+<div class="jp-tools"><button id="jf-back">‹ Voltar</button><button id="jf-equip" class="jp-prime">Equipar e voltar　›</button></div><div hidden><div class="grid"><label class="route"><svg role="img" aria-label="Traçado da pista" viewBox="-510 -510 1020 1020"><path id="jf-plan" fill="none" stroke="currentColor" stroke-width="39" stroke-linejoin="round"/></svg><div>PISTA<select aria-label="Pista" id="jf-course"><option>Cindra</option><option>Vésper</option><option>Alvor</option><option>Solara</option><option>Íon</option><option>Nívea</option></select></div></label>
+<label>OBSTÁCULOS<select id="jf-hard" aria-label="Obstáculos"><option>Treino</option><option selected>GP</option><option>Extremo</option></select></label>
+<button id="jf-go" type="button">LARGAR <i></i></button></div>
+<div class="strip"><span id="jf-info" aria-live="polite"></span><button type="button" aria-expanded="false" id="jf-keys">Controles</button></div>
+<div id="jf-help" hidden></div></div></div>
+<div id="jf-race" hidden>
+<div class="jf-s">
+<canvas id="jf-view" aria-label="Corrida em 3D"></canvas>
+<canvas id="jf-hud" aria-label="Posição, volta, velocidade, casco e turbo"></canvas>
+<button id="jf-pauseBtn" type="button" aria-label="Pausar corrida">Pausa</button>
+<div id="jf-touch" hidden role="group" aria-label="Pilotagem">
+<button id="jf-stick" aria-label="Direção e altura. Deslize rápido para esquivar"><svg viewBox="0 0 100 100"><path class="left" d="M14 44 9 50 14 56M21 44 16 50 21 56"/><path class="right" d="M86 44 91 50 86 56M79 44 84 50 79 56"/></svg><i></i><b><em></em><em></em></b></button>
+<button id="jf-stop" aria-label="Frear"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4"><circle cx="24" cy="24" r="13"/><path d="M10 9Q-3 24 10 39M38 9Q51 24 38 39M24 15V27M24 30V34"/></svg></button>
+<button id="jf-gas" aria-label="Acelerar. Deslize para cima para turbo, para baixo para frear"><svg viewBox="0 0 48 48"><path d="M4 19 24 4 44 19V29L24 14 4 29ZM4 36 24 21 44 36V46L24 31 4 46Z"/></svg></button>
+<button id="jf-fire" aria-label="Laser"><svg viewBox="0 0 48 48"><path d="m1 26 14-16 15-4-8 11zm9 14 16-21 20-6-9 14zm10 4 13-12 11-2-7 9z"/></svg></button>
+<button id="jf-boost" aria-label="Turbo"><svg viewBox="0 0 48 48"><path d="M28 1 6 27H21L16 47 42 19H27Z"/></svg></button>
+<button id="jf-super" aria-label="Supernova" hidden><svg viewBox="0 0 48 48"><path d="M24 0 28 17 41 7 31 21 48 24 31 28 40 41 27 31 24 48 20 31 7 41 17 27 0 24 17 20 7 7 21 17Z"/></svg></button>
+<button id="jf-arm" aria-label="Usar arma" hidden><svg viewBox="0 0 48 48"><path d="M44 4Q23 6 17 21L7 24 1 32 14 32 16 34 16 47 24 41 27 31Q42 25 44 4ZM12 37 1 47 10 44Z"/></svg><span></span></button>
+</div><div id="jf-panel" aria-live="polite" hidden>
+<strong id="jf-title"></strong><canvas role="img" id="jf-podium" hidden></canvas><span id="jf-desc"></span>
+<span id="jf-summary" hidden></span><div class="jh-actions"><button id="jf-next" type="button" hidden>Seguir</button><button type="button" id="jf-resume">Continuar</button><button type="button" id="jf-exit">Menu</button></div>
+</div>
+</div>
+<span id="jf-which" hidden></span>
+</div>
+<div id="jf-msg" role="status"></div>
+</div>
+<dialog id="privacy"><button id="dismiss">Voltar</button><h1>Jackship Rasante</h1><h2>Privacidade da beta Android</h2><p>Responsável · BBingo Studio<br>Contato · bbingo.studio@gmail.com</p><p>Atualização em 22 de dezembro de 2026.</p>
+<p>O jogo roda offline, sem conta, anúncios ou ferramentas de análise. O jogo não envia nem compartilha dados pessoais. Piloto escolhido, resultados da carreira, melhores tempos, preferências e uma cópia de recuperação desses dados ficam no armazenamento local até você limpar os dados do app ou desinstalá-lo. Essas ações apagam o progresso.</p>
+<p>O jogo lê comandos do toque, teclado ou controle durante a partida e pode usar o vibrador para avisos, se você ativar essa opção. O Google Play e o Android podem processar informações de distribuição e diagnóstico conforme suas próprias configurações e políticas.</p>
+<p>Se você enviar uma mensagem ao suporte, o responsável receberá seu endereço e o que você escrever para responder à solicitação. As mensagens serão excluídas em até 90 dias após encerrar o atendimento, salvo obrigação legal de retenção. Para solicitar acesso ou exclusão, use o contato acima.</p><details><summary>Licença do Three.js</summary><pre>The MIT License
+
+Copyright © 2010-2021 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></dialog><script src="three.min.js"></script><script src="game.js"></script></body></html>

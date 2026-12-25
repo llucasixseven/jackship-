@@ -1,0 +1,78 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.jackship.rasante'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.jackship.rasante'
+        minSdk 31
+        targetSdk 36
+        versionCode 3
+        versionName '1.1.0-beta.2'
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.teste' }
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError true }
+}
+
+def runtimeDir = layout.buildDirectory.dir('generated/engine')
+android.sourceSets.main.assets.srcDir runtimeDir
+def prepareEngine = tasks.register('prepareEngine') {
+    def dest = runtimeDir.get().file('three.min.js').asFile
+    def vendor = file('vendor/three.min.js')
+    if (vendor.exists()) inputs.file(vendor)
+    outputs.file(dest)
+    outputs.upToDateWhen { false }
+    doLast {
+        def verify = { byte[] bytes ->
+            def dig = java.security.MessageDigest.getInstance('SHA-256')
+            return dig.digest(bytes).encodeHex().toString() == '9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2'
+        }
+        if (dest.exists() && verify(dest.bytes)) return
+        byte[] bytes
+        if (vendor.exists()) {
+            bytes = vendor.bytes
+        } else {
+            def conn = new java.net.URI('https://raw.githubusercontent.com/mrdoob/three.js/r128/build/three.min.js').toURL().openConnection()
+            conn.connectTimeout = 15000
+            conn.readTimeout = 30000
+            conn.inputStream.withCloseable { stream -> bytes = stream.readAllBytes() }
+        }
+        if (!verify(bytes)) throw new GradleException('Three.js r128 divergente. Compilação interrompida.')
+        dest.parentFile.mkdirs()
+        dest.bytes = bytes
+    }
+}
+tasks.matching { it.name == 'preBuild' || (it.name.startsWith('merge') && it.name.endsWith('Assets')) }.configureEach { dependsOn(prepareEngine) }
+tasks.register('checkBeta') {
+    dependsOn(prepareEngine)
+    doLast {
+        def assetPath = project.file('src/main/assets')
+        ['index.html','game.js','game.css'].each { n ->
+            def s = new File(assetPath, n).getText('UTF-8')
+            if (s.contains('@@') || s.contains('cdn.jsdelivr.net') || s.contains('http://') || s.contains('https://')) throw new GradleException('Revisar conteúdo de ' + n)
+        }
+        def manifest = project.file('src/main/AndroidManifest.xml').getText('UTF-8')
+        if (manifest.contains('android.permission.INTERNET') || manifest.contains('android:usesCleartextTraffic="true"')) throw new GradleException('Revisar acesso de rede e declaração de privacidade.')
+        def html = new File(assetPath,'index.html').getText('UTF-8')
+        ['view','hud','front','panel','next','resume','exit','summary','touch','go','pauseBtn'].each { id ->
+            if (html.count('id="jf-' + id + '"') != 1) throw new GradleException('Controle ausente ou duplicado: ' + id)
+        }
+        if (html.contains('PREENCHER_')) throw new GradleException('Preencha o nome e o e-mail de suporte no app e na política.')
+        if (!html.contains(project.file('../docs/privacidade.html').getText('UTF-8').split('<body>')[1].split('</body>')[0])) throw new GradleException('Políticas divergentes')
+    }
+}
+tasks.matching { it.name == 'preReleaseBuild' || it.name == 'bundleRelease' }.configureEach { dependsOn('checkBeta') }
